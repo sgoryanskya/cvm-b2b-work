@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ ЦА — подписчики канала CVM B2B Делает</title>
+<style>
+:root {
+  --blue:#009CDE; --navy:#0B1F3A; --ink:#1F2A3D; --muted:#6B7A90;
+  --bg:#F4F8FB; --card:#FFFFFF; --line:#E3EBF2; --accent:#EAF6FD;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.5; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px 64px; }
+header { background:linear-gradient(120deg,#071A33 0%,#0B2E57 55%,#0077B6 100%);
+  color:#fff; padding:48px 0 40px; margin-bottom:32px; }
+header .wrap { padding-bottom:0; }
+h1 { font-size:30px; margin:0 0 8px; font-weight:700; letter-spacing:-0.3px; }
+.subtitle { color:#BBD9EF; font-size:15px; max-width:760px; }
+.badge-row { margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; }
+.badge { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  padding:6px 14px; border-radius:999px; font-size:13px; }
+h2 { font-size:20px; margin:40px 0 16px; font-weight:700; color:var(--navy); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px;
+  box-shadow:0 1px 2px rgba(11,31,58,.05); }
+.card .num { font-size:32px; font-weight:750; color:var(--navy); letter-spacing:-0.5px; }
+.card .num small { font-size:15px; color:var(--muted); font-weight:500; }
+.card .cap { font-size:13px; color:var(--muted); margin-top:4px; }
+.card.hl { background:linear-gradient(135deg,#009CDE,#0077B6); border:none; }
+.card.hl .num, .card.hl .cap { color:#fff; }
+.card.hl .num small { color:rgba(255,255,255,.8); }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px;
+  box-shadow:0 1px 2px rgba(11,31,58,.05); margin-bottom:16px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:820px) { .grid2 { grid-template-columns:1fr; } }
+.panel h3 { margin:0 0 14px; font-size:15px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+.bar-row { display:grid; grid-template-columns:230px 1fr 84px; gap:10px; align-items:center; margin:9px 0; }
+@media (max-width:640px) { .bar-row { grid-template-columns:130px 1fr 70px; } }
+.bar-label { font-size:13.5px; color:var(--ink); text-align:right; }
+.bar-track { background:#EDF3F8; border-radius:6px; height:16px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:6px; }
+.bar-val { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.bar-val .pct { color:#A9B6C6; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th { text-align:left; padding:10px 10px; background:#F0F5FA; color:var(--muted); font-size:12px;
+  text-transform:uppercase; letter-spacing:.5px; border-bottom:2px solid var(--line); position:sticky; top:0; }
+td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:hover td { background:#F7FBFE; }
+.fio { font-weight:600; white-space:nowrap; }
+.center { text-align:center; }
+.gap { color:#C3CDD9; text-align:center; }
+.note { font-size:12px; color:var(--muted); }
+.tag { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600;
+  color:var(--c); background:color-mix(in srgb, var(--c) 10%, white); white-space:nowrap; }
+.filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.filters select { padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
+  font-size:14px; color:var(--ink); min-width:220px; }
+.table-wrap { max-height:640px; overflow:auto; border:1px solid var(--line); border-radius:14px;
+  background:#fff; box-shadow:0 1px 2px rgba(11,31,58,.05); }
+.callout { background:var(--accent); border:1px solid #C7E7F7; border-radius:14px; padding:18px 20px; margin-top:24px; }
+.callout h3 { margin:0 0 8px; font-size:15px; color:#0B5E8A; }
+.callout ul { margin:8px 0 0; padding-left:20px; font-size:14px; color:#33546B; }
+.callout li { margin:4px 0; }
+footer { margin-top:40px; font-size:12.5px; color:var(--muted); text-align:center; }
+.count-note { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Анализ целевой аудитории</h1>
+    <div class="subtitle">Подписчики корпоративного Telegram-канала <b>CVM B2B Делает</b> —
+    портрет аудитории по должностям, функциональным группам и уровням. Данные: скриншоты списка подписчиков канала, декабрь 2026.</div>
+    <div class="badge-row">
+      <span class="badge">👥 113 подписчиков</span>
+      <span class="badge">🏢 Внутренняя аудитория Б2Б-направления</span>
+      <span class="badge">📅 11.12.2026</span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+  <h2>Ключевые показатели</h2>
+  <div class="cards">
+    <div class="card hl"><div class="num">113</div><div class="cap">подписчиков канала</div></div>
+    <div class="card"><div class="num">61 <small>(54.0%)</small></div><div class="cap">руководители (все уровни)</div></div>
+    <div class="card"><div class="num">28 <small>(24.8%)</small></div><div class="cap">менеджеры и продаж</div></div>
+    <div class="card"><div class="num">21</div><div class="cap">директоров в аудитории</div></div>
+    <div class="card"><div class="num">67 / 46</div><div class="cap">женщины / мужчины (59.3% / 40.7%)</div></div>
+  </div>
+
+  <h2>Распределение</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>По должности</h3>
+      <div class="bar-row"><div class="bar-label">Руководитель направления</div>
+<div class="bar-track"><div class="bar-fill" style="width:100%;background:#009CDE"></div></div>
+<div class="bar-val">28 <span class="pct">(24.8%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Директор</div>
+<div class="bar-track"><div class="bar-fill" style="width:75%;background:#009CDE"></div></div>
+<div class="bar-val">21 <span class="pct">(18.6%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Старший менеджер</div>
+<div class="bar-track"><div class="bar-fill" style="width:75%;background:#009CDE"></div></div>
+<div class="bar-val">21 <span class="pct">(18.6%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Эксперт</div>
+<div class="bar-track"><div class="bar-fill" style="width:39%;background:#009CDE"></div></div>
+<div class="bar-val">11 <span class="pct">(9.7%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Начальник отдела</div>
+<div class="bar-track"><div class="bar-fill" style="width:17%;background:#009CDE"></div></div>
+<div class="bar-val">5 <span class="pct">(4.4%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Ведущий менеджер</div>
+<div class="bar-track"><div class="bar-fill" style="width:14%;background:#009CDE"></div></div>
+<div class="bar-val">4 <span class="pct">(3.5%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Ведущий специалист</div>
+<div class="bar-track"><div class="bar-fill" style="width:14%;background:#009CDE"></div></div>
+<div class="bar-val">4 <span class="pct">(3.5%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Руководитель группы</div>
+<div class="bar-track"><div class="bar-fill" style="width:14%;background:#009CDE"></div></div>
+<div class="bar-val">4 <span class="pct">(3.5%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Старший инженер</div>
+<div class="bar-track"><div class="bar-fill" style="width:14%;background:#009CDE"></div></div>
+<div class="bar-val">4 <span class="pct">(3.5%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Менеджер</div>
+<div class="bar-track"><div class="bar-fill" style="width:10%;background:#009CDE"></div></div>
+<div class="bar-val">3 <span class="pct">(2.7%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Руководитель службы</div>
+<div class="bar-track"><div class="bar-fill" style="width:10%;background:#009CDE"></div></div>
+<div class="bar-val">3 <span class="pct">(2.7%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Аналитик</div>
+<div class="bar-track"><div class="bar-fill" style="width:7%;background:#009CDE"></div></div>
+<div class="bar-val">2 <span class="pct">(1.8%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Ведущий аналитик</div>
+<div class="bar-track"><div class="bar-fill" style="width:3%;background:#009CDE"></div></div>
+<div class="bar-val">1 <span class="pct">(0.9%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Ведущий инженер</div>
+<div class="bar-track"><div class="bar-fill" style="width:3%;background:#009CDE"></div></div>
+<div class="bar-val">1 <span class="pct">(0.9%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Старший специалист</div>
+<div class="bar-track"><div class="bar-fill" style="width:3%;background:#009CDE"></div></div>
+<div class="bar-val">1 <span class="pct">(0.9%)</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>По функциональной группе</h3>
+      <div class="bar-row"><div class="bar-label">Руководство</div>
+<div class="bar-track"><div class="bar-fill" style="width:100%;background:#0B1F3A"></div></div>
+<div class="bar-val">61 <span class="pct">(54.0%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Продажи / менеджмент клиентов</div>
+<div class="bar-track"><div class="bar-fill" style="width:45%;background:#0B1F3A"></div></div>
+<div class="bar-val">28 <span class="pct">(24.8%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Специалисты и эксперты</div>
+<div class="bar-track"><div class="bar-fill" style="width:26%;background:#0B1F3A"></div></div>
+<div class="bar-val">16 <span class="pct">(14.2%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Инженерия</div>
+<div class="bar-track"><div class="bar-fill" style="width:8%;background:#0B1F3A"></div></div>
+<div class="bar-val">5 <span class="pct">(4.4%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Аналитика</div>
+<div class="bar-track"><div class="bar-fill" style="width:4%;background:#0B1F3A"></div></div>
+<div class="bar-val">3 <span class="pct">(2.7%)</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>По уровню</h3>
+      <div class="bar-row"><div class="bar-label">Топ</div>
+<div class="bar-track"><div class="bar-fill" style="width:52%;background:#12B76A"></div></div>
+<div class="bar-val">21 <span class="pct">(18.6%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Среднее звено</div>
+<div class="bar-track"><div class="bar-fill" style="width:100%;background:#12B76A"></div></div>
+<div class="bar-val">40 <span class="pct">(35.4%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Сеньор</div>
+<div class="bar-track"><div class="bar-fill" style="width:90%;background:#12B76A"></div></div>
+<div class="bar-val">36 <span class="pct">(31.9%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Джун</div>
+<div class="bar-track"><div class="bar-fill" style="width:40%;background:#12B76A"></div></div>
+<div class="bar-val">16 <span class="pct">(14.2%)</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>Пол</h3>
+      <div class="bar-row"><div class="bar-label">Женщины</div>
+<div class="bar-track"><div class="bar-fill" style="width:100%;background:#F79009"></div></div>
+<div class="bar-val">67 <span class="pct">(59.3%)</span></div></div>
+<div class="bar-row"><div class="bar-label">Мужчины</div>
+<div class="bar-track"><div class="bar-fill" style="width:68%;background:#F79009"></div></div>
+<div class="bar-val">46 <span class="pct">(40.7%)</span></div></div>
+      <p class="count-note">Пол определён по имени. Женщины преобладают в менеджменте клиентов и экспертизе, мужчины — среди директоров и инженеров.</p>
+    </div>
+  </div>
+
+  <h2>Все подписчики <span style="font-weight:400;color:var(--muted);font-size:14px">(113)</span></h2>
+  <div class="filters">
+    <select id="fGroup"><option value="">Все функциональные группы</option></select>
+    <select id="fPos"><option value="">Все должности</option></select>
+    <select id="fSex"><option value="">Все</option><option value="Ж">Женщины</option><option value="М">Мужчины</option></select>
+  </div>
+  <div class="table-wrap">
+  <table id="tbl">
+    <thead><tr><th>#</th><th>ФИО</th><th>Должность</th><th>Функциональная группа</th><th>Уровень</th><th>Пол</th><th>Направление</th><th>Зона ответственности</th><th>Примечание</th></tr></thead>
+    <tbody>
+    <tr data-group="Руководство" data-pos="начальник отдела">
+<td>1</td><td class="fio">Абрамов Павел Николаевич</td><td>Начальник отдела</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>2</td><td class="fio">Аджиев Мурат Магомедович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>3</td><td class="fio">Алексеев Денис Анатольевич</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>4</td><td class="fio">Андиев Мурат Артурович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>5</td><td class="fio">Андреева Анастасия Ивановна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>6</td><td class="fio">Аникина Евгения Андреевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>7</td><td class="fio">Асоев Иван Александрович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>8</td><td class="fio">Бабич Нина Валерьевна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>9</td><td class="fio">Барашкова Альбина Станиславовна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>10</td><td class="fio">Бардин Алексей Александрович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>11</td><td class="fio">Баркова Мария Вадимовна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>12</td><td class="fio">Бачкова Екатерина Сергеевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>13</td><td class="fio">Божеев Владислав Сергеевич</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="начальник отдела">
+<td>14</td><td class="fio">Булгакова Анна Сергеевна</td><td>Начальник отдела</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>15</td><td class="fio">Виноградова Вера Сергеевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>16</td><td class="fio">Власова Мария Николаевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>17</td><td class="fio">Воинова Ольга Владиславовна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>18</td><td class="fio">Волосников Александр Николаевич</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>19</td><td class="fio">Волянжук Андрей Филаретович</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель службы">
+<td>20</td><td class="fio">Воробьев Олег Юрьевич</td><td>Руководитель службы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>21</td><td class="fio">Воробьева Дина Сергеевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="ведущий менеджер">
+<td>22</td><td class="fio">Гайфуллина Юлия Айсееновна</td><td>Ведущий менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>23</td><td class="fio">Галкина Екатерина Вячеславовна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>24</td><td class="fio">Герасимова Виолетта Артуровна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель группы">
+<td>25</td><td class="fio">Гильмаев Тимур Владиславович</td><td>Руководитель группы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>26</td><td class="fio">Гладыхев Семён Алексеевич</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>27</td><td class="fio">Гоголева Валерия Викторовна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Инженерия" data-pos="ведущий инженер">
+<td>28</td><td class="fio">Гоголин Владислав Павлович</td><td>Ведущий инженер</td>
+<td><span class="tag" style="--c:#12B76A">Инженерия</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>29</td><td class="fio">Головнин Егор Николаевич</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>30</td><td class="fio">Гордеев Константин Анатольевич</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>31</td><td class="fio">Городцова Анастасия Сергеевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>32</td><td class="fio">Горянский Илья Сергеевич</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>33</td><td class="fio">Григоренко Анна Александровна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>34</td><td class="fio">Гункин Алексей Владимирович</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="ведущий менеджер">
+<td>35</td><td class="fio">Даргель Юлия Михайловна</td><td>Ведущий менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="начальник отдела">
+<td>36</td><td class="fio">Егорова Наталья Викторовна</td><td>Начальник отдела</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>37</td><td class="fio">Елховская Юлия Александровна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>38</td><td class="fio">Жукова Ксения Сергеевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель службы">
+<td>39</td><td class="fio">Зайцева Марина Сергеевна</td><td>Руководитель службы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>40</td><td class="fio">Замятина Надежда Ивановна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>41</td><td class="fio">Иванченко Александр Владимирович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>42</td><td class="fio">Калашник Александр Николаевич</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>43</td><td class="fio">Калашников Евгений Александрович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>44</td><td class="fio">Калинин Дмитрий Олегович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>45</td><td class="fio">Касимова Аида Рамилевна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>46</td><td class="fio">Кинжабаев Ильдар Самыгулаевич</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="ведущий специалист">
+<td>47</td><td class="fio">Коваль Агата Александровна</td><td>Ведущий специалист</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>48</td><td class="fio">Коротокова Анна Петровна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>49</td><td class="fio">Красильникова Кристина Анатольевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>50</td><td class="fio">Кусовникова Наталья Юрьевна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>51</td><td class="fio">Кучер Андрей Олегович</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>52</td><td class="fio">Лапина Анастасия Владимировна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>53</td><td class="fio">Лисенков Сергей Михайлович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>54</td><td class="fio">Логинова Олеся Александровна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Инженерия" data-pos="старший инженер">
+<td>55</td><td class="fio">Лысенко Руслан Амирович</td><td>Старший инженер</td>
+<td><span class="tag" style="--c:#12B76A">Инженерия</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Инженерия" data-pos="старший инженер">
+<td>56</td><td class="fio">Марков Никита Сергеевич</td><td>Старший инженер</td>
+<td><span class="tag" style="--c:#12B76A">Инженерия</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Аналитика" data-pos="аналитик">
+<td>57</td><td class="fio">Матюшко Жанна Игоревна</td><td>Аналитик</td>
+<td><span class="tag" style="--c:#F79009">Аналитика</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>58</td><td class="fio">Минин Андрей Александрович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>59</td><td class="fio">Миронов Владислав Вячеславович</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>60</td><td class="fio">Михайлов Андрей Викторович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>61</td><td class="fio">Михеева Елена Алексеевна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="старший специалист">
+<td>62</td><td class="fio">Мухаметова Алина Валерьевна</td><td>Старший специалист</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="ведущий специалист">
+<td>63</td><td class="fio">Мухарлямова Ольга Борисовна</td><td>Ведущий специалист</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="начальник отдела">
+<td>64</td><td class="fio">Наумова Дина Петровна</td><td>Начальник отдела</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель группы">
+<td>65</td><td class="fio">Нейбауэр Анастасия Юрьевна</td><td>Руководитель группы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Аналитика" data-pos="ведущий аналитик">
+<td>66</td><td class="fio">Немчинова Виктория Владимировна</td><td>Ведущий аналитик</td>
+<td><span class="tag" style="--c:#F79009">Аналитика</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>67</td><td class="fio">Никанорова Мария Олеговна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>68</td><td class="fio">Никонова Марина Сергеевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Аналитика" data-pos="аналитик">
+<td>69</td><td class="fio">Облобердиев Улугбек Гайратжанович</td><td>Аналитик</td>
+<td><span class="tag" style="--c:#F79009">Аналитика</span></td>
+<td>Джун</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">работает в Концерн Вимпельком (холдинг)</td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="менеджер">
+<td>70</td><td class="fio">Обухов Валерий Олегович</td><td>Менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Джун</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель службы">
+<td>71</td><td class="fio">Одинцов Андрей Владимирович</td><td>Руководитель службы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>72</td><td class="fio">Осенкова Любовь Игоревна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>73</td><td class="fio">Пархоменко Марина Владимировна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>74</td><td class="fio">Плотников Станислав Андреевич</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>75</td><td class="fio">Попова Жанна Александровна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>76</td><td class="fio">Проворова Полина Владимировна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Инженерия" data-pos="старший инженер">
+<td>77</td><td class="fio">Прохоров Сергей Викторович</td><td>Старший инженер</td>
+<td><span class="tag" style="--c:#12B76A">Инженерия</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>78</td><td class="fio">Рубацкая Екатерина Владимировна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>79</td><td class="fio">Руденко Антон Борисович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="менеджер">
+<td>80</td><td class="fio">Рудковский Кирилл Сергеевич</td><td>Менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Джун</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>81</td><td class="fio">Рузакова Валерия Игоревна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>82</td><td class="fio">Рузина Ирина Сергеевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Инженерия" data-pos="старший инженер">
+<td>83</td><td class="fio">Савина Екатерина Сергеевна</td><td>Старший инженер</td>
+<td><span class="tag" style="--c:#12B76A">Инженерия</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>84</td><td class="fio">Савченко Алексей Викторович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="начальник отдела">
+<td>85</td><td class="fio">Садков Антон Александрович</td><td>Начальник отдела</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>86</td><td class="fio">Самус Сергей Александрович</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>87</td><td class="fio">Селехова Мария Алексеевна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="ведущий специалист">
+<td>88</td><td class="fio">Сергеев Дмитрий Андреевич</td><td>Ведущий специалист</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>89</td><td class="fio">Сидоренко Ксения Сергеевна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>90</td><td class="fio">Скачкова Евгения Юрьевна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>91</td><td class="fio">Снегирева Мария Александровна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>92</td><td class="fio">Соколова Анастасия Александровна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>93</td><td class="fio">Соколова Людмила Владимировна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>94</td><td class="fio">Стуконенко Наталья Александровна</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>95</td><td class="fio">Тарасов Виталий Олегович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель группы">
+<td>96</td><td class="fio">Томина Татьяна Сергеевна</td><td>Руководитель группы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="ведущий специалист">
+<td>97</td><td class="fio">Трифонов Вадим Юрьевич</td><td>Ведущий специалист</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="менеджер">
+<td>98</td><td class="fio">Трошева Анна Валерьевна</td><td>Менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="ведущий менеджер">
+<td>99</td><td class="fio">Трушенко Максим Юрьевич</td><td>Ведущий менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель группы">
+<td>100</td><td class="fio">Ухионова Татьяна Андреевна</td><td>Руководитель группы</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>101</td><td class="fio">Федорин Алексей Михайлович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>102</td><td class="fio">Филлипова Екатерина Геннадиевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note">отчество обрезано в скриншоте — восстановлено</td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="старший менеджер">
+<td>103</td><td class="fio">Фокина Виктория Вячеславовна</td><td>Старший менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>104</td><td class="fio">Ходоровская Ольга Михайловна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>105</td><td class="fio">Чапкин Александр Сергеевич</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Специалисты и эксперты" data-pos="эксперт">
+<td>106</td><td class="fio">Чепуштанова Алена Сергеевна</td><td>Эксперт</td>
+<td><span class="tag" style="--c:#7B5CF0">Специалисты и эксперты</span></td>
+<td>Джун</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>107</td><td class="fio">Чибисова Анастасия Павловна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="директор">
+<td>108</td><td class="fio">Шакиров Гадель Радифович</td><td>Директор</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Топ</td><td class="center">М</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>109</td><td class="fio">Шичкова Ольга Валентиновна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>110</td><td class="fio">Шутко Наталья Валерьевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Продажи / менеджмент клиентов" data-pos="ведущий менеджер">
+<td>111</td><td class="fio">Юрганова Людмила Сергеевна</td><td>Ведущий менеджер</td>
+<td><span class="tag" style="--c:#009CDE">Продажи / менеджмент клиентов</span></td>
+<td>Сеньор</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>112</td><td class="fio">Якунова Татьяна Анатольевна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+<tr data-group="Руководство" data-pos="руководитель направления">
+<td>113</td><td class="fio">Якупова Регина Расиховна</td><td>Руководитель направления</td>
+<td><span class="tag" style="--c:#0B1F3A">Руководство</span></td>
+<td>Среднее звено</td><td class="center">Ж</td>
+<td class="gap">—</td><td class="gap">—</td><td class="note"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="count-note">Колонки «Направление» и «Зона ответственности» пока пустые: в данных из канала их нет.
+  Как только появится источник (выгрузка из HR-системы / оргструктуры), данные будут дополнены.</p>
+
+  <div class="callout">
+    <h3>📌 Частотные наблюдения по аудитории</h3>
+    <ul>
+      <li><b>Аудитория — в основном руководящий состав Б2Б:</b> 89 из 113 (78.8%) — руководители и менеджеры, принимающие решения по продуктам и связям с клиентами.</li>
+      <li><b>28 руководителей направлений</b> — самая массовая управленческая должность: контент должен отвечать задачам тех, кто управляет направлениями (KPI, процессы, инструменты).</li>
+      <li><b>25% — линейные менеджеры/продажники:</b> им полезны кейсы, скрипты, офферы и практические разборы.</li>
+      <li><b>Наличие инженеров, аналитиков и экспертов</b> (24) говорит о кросс-функциональном интересе: аудитория шире продаж, включают смежные функции.</li>
+      <li><b>1 представитель холдинга</b> (Концерн Вимпельком) — канал видят за пределами основного бизнеса.</li>
+    </ul>
+  </div>
+
+  <div class="callout" style="background:#FFF7E8;border-color:#FBE3AE">
+    <h3 style="color:#8A5A00">⚠️ Что ещё нужно, чтобы завершить аналитику</h3>
+    <ul>
+      <li><b>Направление работы</b> каждого сотрудника (ориганизации / оргструктура) — колонка в Excel и в таблице готова к заполнению.</li>
+      <li><b>Зона ответственности</b> — где прописана в HR-системе.</li>
+      <li>Пришлите, пожалуйста, выгрузку (список/таблицу) с этими полями — я объединю её с этим отчётом и пересоберу оба файла.</li>
+    </ul>
+  </div>
+
+  <footer>Сформировано автоматически · 113 записей · 11.12.2026 · Источники: скриншоты подписчиков канала CVM B2B Делает (11 экранов)</footer>
+</div>
+<script>
+const fG=document.getElementById('fGroup'), fP=document.getElementById('fPos'), fS=document.getElementById('fSex');
+[...new Set([...document.querySelectorAll('#tbl tbody tr')].map(r=>r.dataset.group))].sort().forEach(v=>fG.add(new Option(v,v)));
+[...new Set([...document.querySelectorAll('#tbl tbody tr')].map(r=>r.dataset.pos))].sort().forEach(v=>fP.add(new Option(v,v)));
+function apply(){
+  const g=fG.value,p=fP.value,s=fS.value;let n=0;
+  document.querySelectorAll('#tbl tbody tr').forEach(r=>{
+    const ok=(!g||r.dataset.group===g)&&(!p||r.dataset.pos===p)&&(!s||r.children[5].textContent.trim()===s);
+    r.style.display=ok?'':'none'; if(ok)n++;
+  });
+}
+[fG,fP,fS].forEach(el=>el.addEventListener('change',apply));
+</script>
+</body>
+</html>
